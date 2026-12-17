@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./assets/aistudio/KLogo_8b62477f.png" />
+    <title>KLORIX Flow — YouTube & Facebook Reels Automation</title>
+    <meta
+      name="description"
+      content="KLORIX Flow by KLORIX TECH — Zero-storage visual YouTube Shorts & Facebook Reels automation platform with AI scripting, Gemini voiceover, 9:16 rendering, and scheduled auto-publishing."
+    />
+    <meta property="og:title" content="KLORIX Flow — YouTube & Facebook Reels Automation" />
+    <meta
+      property="og:description"
+      content="KLORIX Flow by KLORIX TECH — Zero-storage visual YouTube Shorts & Facebook Reels automation platform with AI scripting, Gemini voiceover, 9:16 rendering, and scheduled auto-publishing."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.addEventListener(
+        'error',
+        function (ev) {
+          var src = String((ev && ev.filename) || '');
+          var msg = String((ev && ev.message) || '');
+          if (
+            src.indexOf('chrome-extension://') === 0 ||
+            src.indexOf('moz-extension://') === 0 ||
+            (msg.indexOf('Cannot set property fetch') !== -1 &&
+              (!src || src.indexOf('extension://') !== -1))
+          ) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body class="bg-[#0B0F19] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

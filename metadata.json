@@ -1,0 +1,6 @@
+{
+  "name": "ReelPilot",
+  "description": "ReelPilot by KLORIX TECH — Visual YouTube Shorts & Facebook Reels automation engine with AI scripting, Gemini voiceover, 9:16 video rendering, and scheduled auto-publishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

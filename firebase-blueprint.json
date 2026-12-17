@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated KLORIX TECH automation operator profile stored privately per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified Gmail address of the owner (PII)."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name from Google sign-in."
+        },
+        "agencyName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Agency or brand workspace label (e.g. KLORIX TECH)."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "email", "displayName", "agencyName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "WorkflowConfig": {
+      "title": "WorkflowConfig",
+      "description": "Saved Reels auto-creation and publishing workflow configuration (no API keys or OAuth secrets stored).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "engine": {
+          "type": "string",
+          "enum": ["story", "compare", "tasbih"],
+          "maxLength": 20
+        },
+        "language": {
+          "type": "string",
+          "enum": ["bn", "en", "other"],
+          "maxLength": 20
+        },
+        "otherLanguage": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "voice": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "voiceStyle": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "tasbihCategory": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "tasbihCount": {
+          "type": "number"
+        },
+        "tasbihReps": {
+          "type": "number"
+        },
+        "brandName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "scheduleEnabled": {
+          "type": "boolean"
+        },
+        "scheduleTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "scheduleTimezone": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "youtubeEnabled": {
+          "type": "boolean"
+        },
+        "youtubePrivacy": {
+          "type": "string",
+          "enum": ["public", "unlisted", "private"],
+          "maxLength": 16
+        },
+        "youtubePlaylistMode": {
+          "type": "string",
+          "enum": ["none", "existing", "create"],
+          "maxLength": 16
+        },
+        "youtubePlaylistId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "youtubePlaylistTitle": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "youtubeCategoryId": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "youtubeChannelTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "youtubeClientId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "facebookEnabled": {
+          "type": "boolean"
+        },
+        "facebookPageId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "facebookPageName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lastRunDateKey": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "engine",
+        "language",
+        "otherLanguage",
+        "topic",
+        "durationSec",
+        "voice",
+        "voiceStyle",
+        "tasbihCategory",
+        "tasbihCount",
+        "tasbihReps",
+        "brandName",
+        "scheduleEnabled",
+        "scheduleTime",
+        "scheduleTimezone",
+        "youtubeEnabled",
+        "youtubePrivacy",
+        "youtubePlaylistMode",
+        "youtubePlaylistId",
+        "youtubePlaylistTitle",
+        "youtubeCategoryId",
+        "youtubeChannelTitle",
+        "youtubeClientId",
+        "facebookEnabled",
+        "facebookPageId",
+        "facebookPageName",
+        "lastRunDateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExecutionRun": {
+      "title": "ExecutionRun",
+      "description": "Audit log of each live or scheduled Reels automation run and publishing result.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workflowId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": ["manual", "scheduled"],
+          "maxLength": 16
+        },
+        "engine": {
+          "type": "string",
+          "enum": ["story", "compare", "tasbih"],
+          "maxLength": 20
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "hashtags": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["running", "completed", "partial", "failed"],
+          "maxLength": 16
+        },
+        "youtubeStatus": {
+          "type": "string",
+          "enum": ["skipped", "uploaded", "scheduled", "failed"],
+          "maxLength": 16
+        },
+        "youtubeVideoId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "youtubePlaylistName": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "facebookStatus": {
+          "type": "string",
+          "enum": ["skipped", "uploaded", "scheduled", "failed"],
+          "maxLength": 16
+        },
+        "facebookVideoId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "errorSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "workflowId",
+        "triggerType",
+        "engine",
+        "language",
+        "title",
+        "description",
+        "hashtags",
+        "durationSec",
+        "status",
+        "youtubeStatus",
+        "youtubeVideoId",
+        "youtubeUrl",
+        "youtubePlaylistName",
+        "facebookStatus",
+        "facebookVideoId",
+        "facebookUrl",
+        "errorSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated operator profile (PII restricted strictly to owner)."
+    },
+    "/users/{userId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/WorkflowConfig" },
+      "description": "User-owned Reels automation workflow configuration and daily schedule."
+    },
+    "/users/{userId}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/ExecutionRun" },
+      "description": "User-owned execution history for live and scheduled Reels uploads."
+    }
+  }
+}
