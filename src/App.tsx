@@ -297,7 +297,10 @@ function MainApp() {
       await signInWithPopup(auth, googleProvider);
       showToast('ok', 'Gmail একাউন্ট সফলভাবে লগইন হয়েছে এবং ক্লাউড ডাটাবেস সিঙ্ক হয়েছে।');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Google Sign-In failed.';
+      const rawMsg = err instanceof Error ? err.message : 'Google Sign-In failed.';
+      const msg = rawMsg.includes('auth/unauthorized-domain')
+        ? `এই ডোমেইনটি (${window.location.hostname}) Firebase-এ অনুমোদিত নয়। Firebase Console → Authentication → Settings → Authorized domains-এ "${window.location.hostname}" যোগ করুন।`
+        : rawMsg;
       showToast('err', msg);
     } finally {
       setSigningIn(false);
