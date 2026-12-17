@@ -347,105 +347,187 @@ export const ScheduleAndLogsView: React.FC<ScheduleAndLogsViewProps> = ({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-950/40">
-                  <th className="py-2.5 px-4">ভিডিও ও ধরন</th>
-                  <th className="py-2.5 px-3">YouTube</th>
-                  <th className="py-2.5 px-3">Facebook</th>
-                  <th className="py-2.5 px-3 text-right">দৈর্ঘ্য</th>
-                  <th className="py-2.5 px-3 text-right">সময়</th>
-                  <th className="py-2.5 px-4 text-right">অ্যাকশন</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/70 text-xs">
-                {filteredRuns.map((run) => (
-                  <tr key={run.id} className="hover:bg-slate-900/50 transition-colors">
-                    <td className="py-2.5 px-4 max-w-[260px]">
-                      <div className="font-semibold text-slate-100 truncate">{run.title}</div>
+          <>
+            {/* Mobile Stacked Cards (< md) */}
+            <div className="md:hidden divide-y divide-slate-800/70">
+              {filteredRuns.map((run) => (
+                <div key={run.id} className="p-3.5 space-y-2 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-semibold text-slate-100 break-words">{run.title}</div>
                       <div className="text-[11px] text-slate-400 font-mono">
-                        {run.engine} · {run.language} · {run.triggerType}
+                        {run.engine} · {run.language} · {run.durationSec}s ·{' '}
+                        {new Date(run.createdAtMs).toLocaleString([], {
+                          month: 'short',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
                       </div>
-                      {run.errorSummary && (
-                        <div className="text-[11px] text-rose-400 truncate mt-0.5">
-                          {run.errorSummary}
-                        </div>
-                      )}
-                    </td>
-                    <td className="py-2.5 px-3">
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onDeleteRun(run.id)}
+                      className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 shrink-0 cursor-pointer"
+                      title="Delete log entry"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 text-[11.5px]">
+                    <span>
+                      YT:{' '}
                       {run.youtubeUrl ? (
                         <a
                           href={run.youtubeUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-emerald-400 hover:underline font-medium"
+                          className="text-emerald-400 underline font-medium"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
                           {run.youtubeStatus}
-                          <ExternalLink className="w-3 h-3" />
                         </a>
-                      ) : run.youtubeStatus === 'failed' ? (
-                        <span className="inline-flex items-center gap-1 text-rose-400">
-                          <XCircle className="w-3.5 h-3.5" />
-                          failed
-                        </span>
                       ) : (
-                        <span className="text-slate-500">skipped</span>
+                        <span
+                          className={
+                            run.youtubeStatus === 'failed' ? 'text-rose-400' : 'text-slate-500'
+                          }
+                        >
+                          {run.youtubeStatus}
+                        </span>
                       )}
-                      {run.youtubePlaylistName && (
-                        <div className="text-[10.5px] text-slate-400 truncate max-w-[140px]">
-                          PL: {run.youtubePlaylistName}
-                        </div>
-                      )}
-                    </td>
-                    <td className="py-2.5 px-3">
+                    </span>
+                    <span>
+                      FB:{' '}
                       {run.facebookUrl ? (
                         <a
                           href={run.facebookUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-emerald-400 hover:underline font-medium"
+                          className="text-emerald-400 underline font-medium"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
                           {run.facebookStatus}
-                          <ExternalLink className="w-3 h-3" />
                         </a>
-                      ) : run.facebookStatus === 'failed' ? (
-                        <span className="inline-flex items-center gap-1 text-rose-400">
-                          <XCircle className="w-3.5 h-3.5" />
-                          failed
-                        </span>
                       ) : (
-                        <span className="text-slate-500">skipped</span>
+                        <span
+                          className={
+                            run.facebookStatus === 'failed' ? 'text-rose-400' : 'text-slate-500'
+                          }
+                        >
+                          {run.facebookStatus}
+                        </span>
                       )}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-300">
-                      {run.durationSec}s
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-400 whitespace-nowrap">
-                      {new Date(run.createdAtMs).toLocaleString([], {
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </td>
-                    <td className="py-2.5 px-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => onDeleteRun(run.id)}
-                        className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-950/30 transition-colors cursor-pointer"
-                        title="Delete log entry"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </td>
+                    </span>
+                  </div>
+
+                  {run.errorSummary && (
+                    <div className="text-[11px] text-rose-400 break-words">{run.errorSummary}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Data Table (md+) */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-950/40">
+                    <th className="py-2.5 px-4">ভিডিও ও ধরন</th>
+                    <th className="py-2.5 px-3">YouTube</th>
+                    <th className="py-2.5 px-3">Facebook</th>
+                    <th className="py-2.5 px-3 text-right">দৈর্ঘ্য</th>
+                    <th className="py-2.5 px-3 text-right">সময়</th>
+                    <th className="py-2.5 px-4 text-right">অ্যাকশন</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-800/70 text-xs">
+                  {filteredRuns.map((run) => (
+                    <tr key={run.id} className="hover:bg-slate-900/50 transition-colors">
+                      <td className="py-2.5 px-4 max-w-[260px]">
+                        <div className="font-semibold text-slate-100 truncate">{run.title}</div>
+                        <div className="text-[11px] text-slate-400 font-mono">
+                          {run.engine} · {run.language} · {run.triggerType}
+                        </div>
+                        {run.errorSummary && (
+                          <div className="text-[11px] text-rose-400 truncate mt-0.5">
+                            {run.errorSummary}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-2.5 px-3">
+                        {run.youtubeUrl ? (
+                          <a
+                            href={run.youtubeUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-emerald-400 hover:underline font-medium"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            {run.youtubeStatus}
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ) : run.youtubeStatus === 'failed' ? (
+                          <span className="inline-flex items-center gap-1 text-rose-400">
+                            <XCircle className="w-3.5 h-3.5" />
+                            failed
+                          </span>
+                        ) : (
+                          <span className="text-slate-500">skipped</span>
+                        )}
+                        {run.youtubePlaylistName && (
+                          <div className="text-[10.5px] text-slate-400 truncate max-w-[140px]">
+                            PL: {run.youtubePlaylistName}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-2.5 px-3">
+                        {run.facebookUrl ? (
+                          <a
+                            href={run.facebookUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-emerald-400 hover:underline font-medium"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            {run.facebookStatus}
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ) : run.facebookStatus === 'failed' ? (
+                          <span className="inline-flex items-center gap-1 text-rose-400">
+                            <XCircle className="w-3.5 h-3.5" />
+                            failed
+                          </span>
+                        ) : (
+                          <span className="text-slate-500">skipped</span>
+                        )}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-300">
+                        {run.durationSec}s
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-400 whitespace-nowrap">
+                        {new Date(run.createdAtMs).toLocaleString([], {
+                          month: 'short',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </td>
+                      <td className="py-2.5 px-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => onDeleteRun(run.id)}
+                          className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-950/30 transition-colors cursor-pointer"
+                          title="Delete log entry"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </div>

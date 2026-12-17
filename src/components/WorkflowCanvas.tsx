@@ -375,12 +375,12 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({
             </label>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={onToggleMute}
               title={muteMonitor ? 'Unmute live audio monitor' : 'Mute live audio monitor'}
-              className="p-2 rounded-lg border border-slate-800 bg-slate-900 hover:border-slate-700 text-slate-300 transition-colors"
+              className="p-2 rounded-lg border border-slate-800 bg-slate-900 hover:border-slate-700 text-slate-300 transition-colors shrink-0"
             >
               {muteMonitor ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
@@ -389,7 +389,7 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => onStartRun({ dryRun, triggerType: 'manual' })}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 {dryRun ? 'লাইভ টেস্ট রান (Render Only)' : 'লাইভ রান ও অটো-পোস্ট'}
@@ -398,7 +398,7 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({
               <button
                 type="button"
                 onClick={onAbortRun}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Square className="w-3.5 h-3.5 fill-current" />
                 অটোমেশন থামান

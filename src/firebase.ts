@@ -17,17 +17,26 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
 import { createDefaultWorkflow, ExecutionRun, WorkflowConfig } from './types/automation';
 
+// User-provided Firebase configuration for project "tahsin-server"
+const firebaseConfig = {
+  apiKey: 'AIzaSyCmwe24T9zj5ccdSl9dbW1DiIciTRDTGq0',
+  authDomain: 'tahsin-server.firebaseapp.com',
+  projectId: 'tahsin-server',
+  storageBucket: 'tahsin-server.firebasestorage.app',
+  messagingSenderId: '542223785681',
+  appId: '1:542223785681:web:1c7a6e7f307e624d1daff0',
+  measurementId: 'G-J0L8RQ4XES',
+};
+
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = getFirestore(app);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const FIREBASE_OAUTH_CLIENT_ID =
-  typeof firebaseConfig.oAuthClientId === 'string' ? firebaseConfig.oAuthClientId : '';
+export const FIREBASE_OAUTH_CLIENT_ID = '';
 
 export enum OperationType {
   CREATE = 'create',

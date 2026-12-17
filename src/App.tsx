@@ -75,11 +75,13 @@ function loadLocalCreds(): LocalCredentials {
     const raw = localStorage.getItem(LS_CREDS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      const rawYtClient = String(parsed.youtubeClientId || FIREBASE_OAUTH_CLIENT_ID || '');
+      const cleanYtClient = rawYtClient.startsWith('383365346357-') ? '' : rawYtClient;
       return {
         geminiApiKey: String(parsed.geminiApiKey || localStorage.getItem('rms_key') || ''),
         geminiConnected: Boolean(parsed.geminiConnected),
         geminiModelsCount: Number(parsed.geminiModelsCount || 0),
-        youtubeClientId: String(parsed.youtubeClientId || FIREBASE_OAUTH_CLIENT_ID || ''),
+        youtubeClientId: cleanYtClient,
         facebookPageId: String(parsed.facebookPageId || ''),
         facebookPageAccessToken: String(parsed.facebookPageAccessToken || ''),
         facebookPageName: String(parsed.facebookPageName || ''),
@@ -995,10 +997,10 @@ function MainApp() {
 
   return (
     <div className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col">
-      {/* Clean 3-Zone Top Bar */}
-      <header className="h-14 border-b border-slate-800/90 bg-[#0D1321] px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+      {/* Clean 3-Zone Top Bar (Desktop) + Compact Mobile Header */}
+      <header className="h-14 border-b border-slate-800/90 bg-[#0D1321] px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
         {/* Zone 1: Brand Wordmark with KLORIX Logo */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
           <div className="w-8 h-8 rounded-lg bg-slate-900/90 border border-slate-700/80 p-1 flex items-center justify-center shrink-0">
             <img
               src="./assets/aistudio/KLogo_8b62477f.png"
@@ -1016,8 +1018,8 @@ function MainApp() {
           </div>
         </div>
 
-        {/* Zone 2: Primary Navigation */}
-        <nav className="flex items-center gap-1 overflow-x-auto" aria-label="Primary navigation">
+        {/* Zone 2: Primary Navigation (Desktop & Tablet md+) */}
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -1040,7 +1042,7 @@ function MainApp() {
         </nav>
 
         {/* Zone 3: Run CTA + Gmail Auth */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {activeTab !== 'workflow' && (
             <button
               type="button"
@@ -1099,17 +1101,17 @@ function MainApp() {
                 type="button"
                 disabled={signingIn}
                 onClick={handleSignIn}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-sky-500 text-slate-100 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-sky-500 text-slate-100 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5 text-sky-400" />
-                {signingIn ? 'লগইন হচ্ছে...' : 'Gmail লগইন'}
+                {signingIn ? 'লগইন...' : 'Gmail লগইন'}
               </button>
             ))}
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-[1520px] mx-auto px-4 lg:px-6 py-4">
+      {/* Main Content Area (extra bottom padding on mobile for sticky bottom tab bar) */}
+      <main className="flex-1 w-full max-w-[1520px] mx-auto px-3 sm:px-4 lg:px-6 pt-3 sm:pt-4 pb-20 md:pb-5">
         {activeTab === 'workflow' && (
           <WorkflowCanvas
             workflow={workflow}
@@ -1192,7 +1194,7 @@ function MainApp() {
         <div
           className={
             activeTab === 'studio'
-              ? 'w-full h-[calc(100vh-92px)] rounded-xl border border-slate-800 overflow-hidden bg-[#0b1120]'
+              ? 'w-full h-[calc(100dvh-136px)] md:h-[calc(100vh-92px)] rounded-xl border border-slate-800 overflow-hidden bg-[#0b1120]'
               : 'fixed -left-[9999px] top-0 w-[1280px] h-[800px] opacity-0 pointer-events-none'
           }
           aria-hidden={activeTab !== 'studio'}
@@ -1200,16 +1202,40 @@ function MainApp() {
           <iframe
             ref={engineIframeRef}
             src="./reels-studio-engine.html"
-            title="ReelPilot Integrated Reels Maker Studio"
+            title="KLORIX Flow Integrated Reels Maker Studio"
             onLoad={handleIframeLoad}
             className="w-full h-full border-0"
           />
         </div>
       </main>
 
+      {/* Mobile Sticky Bottom Navigation Bar (< md) */}
+      <nav
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 h-15 bg-[#0D1321]/95 backdrop-blur border-t border-slate-800 grid grid-cols-4 px-1"
+        aria-label="Mobile navigation"
+      >
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveTab(item.id)}
+              className={`flex flex-col items-center justify-center gap-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                active ? 'text-sky-400' : 'text-slate-400'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span className="truncate max-w-full px-1">{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
       {/* Non-blocking Toast Notification */}
       {toast && (
-        <div className="fixed bottom-4 right-4 z-50 max-w-sm rounded-xl border border-slate-700 bg-[#111827] px-4 py-3 shadow-2xl flex items-start gap-2.5">
+        <div className="fixed bottom-18 md:bottom-4 right-3 left-3 sm:left-auto sm:right-4 z-50 sm:max-w-sm rounded-xl border border-slate-700 bg-[#111827] px-4 py-3 shadow-2xl flex items-start gap-2.5">
           <CheckCircle2
             className={`w-4 h-4 shrink-0 mt-0.5 ${
               toast.type === 'ok'
